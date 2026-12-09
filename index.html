@@ -93,9 +93,8 @@ const WAVES = { all: 'Toutes vagues', V1: 'V1', V2: 'V2', V3: 'V3' };
 const STATUS = { all: 'Tout', ready: 'Prêts', todo: 'À créer' };
 const TAG = { pub: 'Pub', app: 'App', saas: 'SaaS', jeu: 'Jeu' };
 const SORTS = { studio: 'Par studio', theme: 'Par thème', created: 'Derniers créés', recent: 'Derniers modifiés' };
-// Studios : les 100 sites regroupés sous 11 marques (un nom de domaine par studio, rien d'acheté).
-// « Emjipi » est un nom de marque provisoire.
-const BRAND = 'Emjipi';
+// Studios : les 100 sites regroupés en 11 studios, chacun avec son propre nom et son nom de domaine (rien d'acheté).
+// Clé = nom de travail ; les vrais noms sont à choisir.
 const STUDIOS = {
   Sound: 'Son et musique', Web: 'Navigateur et outils web', Work: 'Indépendants', Career: 'Emploi',
   Words: 'Texte et IA', Files: 'Images et fichiers', Life: 'Santé, corps et maison', Family: 'Enfants et famille',
@@ -157,7 +156,7 @@ function render() {
     <div class="stat"><b>${cnt('app')}</b><span>pages d'apps</span></div>
     <div class="stat"><b>${cnt('saas')}</b><span>SaaS</span></div>
     <div class="stat"><b>${cnt('jeu')}</b><span>jeux</span></div>
-    <div class="stat"><b>${new Set(sites.map(s => s.studio).filter(Boolean)).size}</b><span>studios ${BRAND} (noms de domaine)</span></div>`;
+    <div class="stat"><b>${new Set(sites.map(s => s.studio).filter(Boolean)).size}</b><span>studios (noms de domaine)</span></div>`;
 
   const q = state.q.trim().toLowerCase();
   const list = sites.filter(s =>
@@ -181,12 +180,12 @@ function render() {
     const order = Object.keys(STUDIOS);
     const by = new Map(order.map(k => [k, []]));
     for (const s of list) { if (!by.has(s.studio)) by.set(s.studio, []); by.get(s.studio).push(s); }
-    main.innerHTML = `<p class="studio-note">Les 100 sites regroupés en ${order.length} studios : un nom de domaine par studio, chaque outil dans son sous-dossier. Nom de marque provisoire : ${BRAND}. Aucun domaine acheté.</p>` +
+    main.innerHTML = `<p class="studio-note">Les 100 sites regroupés en ${order.length} studios : un nom de domaine par studio, chaque outil dans son sous-dossier. Chaque studio aura son propre nom (à choisir). Aucun domaine acheté.</p>` +
       [...by].filter(([, items]) => items.length).map(([k, items]) => {
         const all = sites.filter(s => s.studio === k);
-        return `<div class="studio-head"><h2>${BRAND} ${esc(k)} <small>· ${esc(STUDIOS[k] || '')}</small></h2>
+        return `<div class="studio-head"><h2>Studio ${esc(k)} <small>· ${esc(STUDIOS[k] || '')}</small></h2>
           <span class="count">${all.filter(s => s.ready).length} / ${all.length} prêts</span>
-          <span class="domain">${BRAND.toLowerCase()}-${k.toLowerCase()}.com ?</span></div>
+          <span class="domain">nom à choisir</span></div>
         <div class="grid">${items.map(card).join('')}</div>`;
       }).join('');
     return;
